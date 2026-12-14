@@ -1,0 +1,58 @@
+{
+  "id": "apick-corp-registry-pdf-issuer",
+  "bin": "corp-registry-pdf-issuer",
+  "title": "법인 등기사항증명서 PDF 발급",
+  "description": "법인등록번호로 법인 등기사항증명서를 발급받아 PDF 로 저장합니다.",
+  "usage": "<파일.txt|값...>",
+  "input": {
+    "type": "lines",
+    "normalize": "crno13"
+  },
+  "options": [
+    {
+      "name": "index",
+      "help": "검색 결과 후보 순번",
+      "default": "1"
+    },
+    {
+      "name": "usage",
+      "help": "발급 용도"
+    }
+  ],
+  "steps": [
+    {
+      "id": "main",
+      "endpoint": "/rest/registry_corporate_jobs",
+      "params": {
+        "corp_reg_no": "{input}",
+        "index": "{opt.index}",
+        "usage": "{opt.usage}"
+      },
+      "output": "binary",
+      "saveExt": "pdf",
+      "timeoutMs": 180000
+    }
+  ],
+  "columns": [
+    {
+      "name": "저장 파일",
+      "path": [
+        "저장파일"
+      ]
+    },
+    {
+      "name": "크기(bytes)",
+      "path": [
+        "파일크기"
+      ],
+      "fmt": "num"
+    },
+    {
+      "name": "작업 ID",
+      "path": [
+        "job_id"
+      ]
+    }
+  ],
+  "highCost": true
+}

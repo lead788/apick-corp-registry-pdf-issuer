@@ -1,0 +1,34 @@
+{
+  "sampleKind": "lines",
+  "sampleFile": "sample.txt",
+  "sampleValues": [
+    "1100000000001"
+  ],
+  "sampleOptions": {},
+  "mock": {
+    "/rest/registry_corporate_jobs": {
+      "__binary": "JVBERi0xLjQgbW9jaw==",
+      "filename": "corp.pdf",
+      "cost": 1300
+    }
+  },
+  "expect": {
+    "크기(bytes)": 13
+  },
+  "expectedRows": [
+    {
+      "입력값": "1100000000001",
+      "저장 파일": "out\\corp-registry-pdf-issuer_1100000000001.pdf",
+      "크기(bytes)": 13,
+      "작업 ID": "",
+      "처리상태": "완료"
+    }
+  ],
+  "expectedEndpoints": [
+    "/rest/registry_corporate_jobs"
+  ],
+  "expectedFirstParams": {
+    "corp_reg_no": "1100000000001",
+    "index": "1"
+  }
+}
